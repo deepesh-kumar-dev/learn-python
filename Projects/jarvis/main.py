@@ -10,6 +10,7 @@ Usage:
 """
 
 import listen
+import speak
 import webbrowser
 
 def StartJarvis():
@@ -28,14 +29,14 @@ def StartJarvis():
         None
     """
     while True:
-        print('say "hey jarvis" to start conversation')
+        speak.Speak('say "hey jarvis" to start conversation')
         heared_text = listen.Listening()
         if heared_text != None:
             if 'hey jarvis' in heared_text.lower():
+                speak.Speak("I am listening")
                 while True:
                     heared_text = listen.Listening()
-                    print("Jarvis Listening...")
-                    print('say "stop jarvis" to stop conversation')
+                    speak.Speak('say "stop jarvis" to stop conversation')
                     if heared_text != None:
                         if 'stop jarvis' in heared_text.lower():
                             return
