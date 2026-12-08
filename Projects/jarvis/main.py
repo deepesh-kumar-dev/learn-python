@@ -9,46 +9,91 @@ Usage:
     python3 main.py
 """
 
+import webbrowser
+
 import listen
 import speak
-import webbrowser
+
+
+WAKE_WORD = "hey jarvis"
+STOP_WORD = "stop jarvis"
+
+# Voice command -> (name spoken back to the user, website to open).
+# To add a new command, add one line here.
+COMMANDS = {
+    "open google": ("Google", "https://www.google.com/"),
+    "open youtube": ("YouTube", "https://www.youtube.com/"),
+    "open linkedin": ("LinkedIn", "https://www.linkedin.com/"),
+}
+
+
+def run_command(heared_text):
+    """
+    Run the command found in the heard text.
+
+    Args:
+        heared_text (str): Text recognized from the microphone.
+
+    Returns:
+        bool: True if a command was found and run, otherwise False.
+    """
+    for command, (name, url) in COMMANDS.items():
+        if command in heared_text:
+            speak.Speak(f"Opening {name}")
+            webbrowser.open(url)
+            return True
+    return False
+
 
 def StartJarvis():
     """
     Run the Jarvis assistant loop.
 
     Keeps listening until the wake word "hey jarvis" is heard. After that,
-    every phrase is checked for a command:
+    every phrase is checked for a command from COMMANDS:
 
         open google   -> opens https://www.google.com/
         open youtube  -> opens https://www.youtube.com/
         open linkedin -> opens https://www.linkedin.com/
         stop jarvis   -> stops the assistant and returns
 
+    A command can also be said together with the wake word, for example
+    "hey jarvis open youtube".
+
     Returns:
         None
     """
     listen.calibrate()
+    speak.Speak(f"Say {WAKE_WORD} to start")
     while True:
-        speak.Speak('say "hey jarvis" to start conversation')
+        print(f'Waiting for "{WAKE_WORD}"...')
         heared_text = listen.Listening()
-        if heared_text != None:
-            if 'hey jarvis' in heared_text.lower():
-                speak.Speak("I am listening")
-                while True:
-                    heared_text = listen.Listening()
-                    speak.Speak('say "stop jarvis" to stop conversation')
-                    if heared_text != None:
-                        if 'stop jarvis' in heared_text.lower():
-                            return
-                        if 'open google' in heared_text.lower():
-                            webbrowser.open("https://www.google.com/")
-                        elif 'open youtube' in heared_text.lower():
-                            webbrowser.open("https://www.youtube.com/")
-                        elif 'open linkedin' in heared_text.lower():
-                            webbrowser.open("https://www.linkedin.com/")
+        if heared_text is None or WAKE_WORD not in heared_text:
+            continue
+
+        speak.Speak("I am listening")
+        print(f'Say a command, or "{STOP_WORD}" to stop.')
+        # Run a command said in the same phrase as the wake word.
+        run_command(heared_text)
+
+        while True:
+            print("Jarvis listening...")
+            heared_text = listen.Listening()
+            if heared_text is None:
+                continue
+            print(f"You said: {heared_text}")
+            if STOP_WORD in heared_text:
+                speak.Speak("Goodbye")
+                return
+            if not run_command(heared_text):
+                speak.Speak("Sorry, I can not do that yet")
+
 
 if __name__ == "__main__":
     print("Jarvis started")
-    StartJarvis()
+    try:
+        StartJarvis()
+    except KeyboardInterrupt:
+        # Ctrl+C pressed, exit without a traceback.
+        print()
     print("Jarvis stopped")
