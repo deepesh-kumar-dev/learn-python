@@ -1,5 +1,4 @@
 import listen
-# import requests
 import webbrowser
 
 def StartJarvis():

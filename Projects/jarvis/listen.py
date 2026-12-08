@@ -17,8 +17,8 @@ def Listening():
         return text
     except sr.UnknownValueError:
         print("Could not understand the audio.")
-    except sr.RequestError as e:
-        print(f"Could not request results;")
+    except sr.RequestError:
+        print("Could not request results from the speech recognition service.")
 
 
 if __name__ == "__main__":
