@@ -1,7 +1,32 @@
+"""
+Jarvis - a simple voice assistant.
+
+Waits for the wake word "hey jarvis", then listens for commands and
+opens the matching website in the default browser. Say "stop jarvis"
+to exit.
+
+Usage:
+    python3 main.py
+"""
+
 import listen
 import webbrowser
 
 def StartJarvis():
+    """
+    Run the Jarvis assistant loop.
+
+    Keeps listening until the wake word "hey jarvis" is heard. After that,
+    every phrase is checked for a command:
+
+        open google   -> opens https://www.google.com/
+        open youtube  -> opens https://www.youtube.com/
+        open linkedin -> opens https://www.linkedin.com/
+        stop jarvis   -> stops the assistant and returns
+
+    Returns:
+        None
+    """
     while True:
         print('say "hey jarvis" to start conversation')
         heared_text = listen.Listening()

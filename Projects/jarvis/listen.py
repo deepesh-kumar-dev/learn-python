@@ -1,7 +1,29 @@
+"""
+Microphone listener for the Jarvis voice assistant.
+
+Records a short phrase from the default microphone and converts it to
+text using Google's free web speech recognition API.
+"""
+
 import speech_recognition as sr
 
 
 def Listening():
+    """
+    Listen to the microphone and return what was said as text.
+
+    Waits up to 4 seconds for speech to start and records up to
+    3 seconds of speech.
+
+    Returns:
+        str: The recognized text.
+        None: If the speech could not be understood or the
+            recognition service could not be reached.
+
+    Raises:
+        speech_recognition.WaitTimeoutError: If no speech starts
+            within the timeout.
+    """
     recognizer = sr.Recognizer()
     with sr.Microphone() as source:
         # print("Adjusting for ambient noise... Please wait.")
