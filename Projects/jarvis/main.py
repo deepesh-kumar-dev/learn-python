@@ -28,6 +28,7 @@ def StartJarvis():
     Returns:
         None
     """
+    listen.calibrate()
     while True:
         speak.Speak('say "hey jarvis" to start conversation')
         heared_text = listen.Listening()
