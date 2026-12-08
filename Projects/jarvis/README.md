@@ -7,7 +7,7 @@ A small voice assistant that listens through the microphone, opens websites on v
 | File | Description |
 | --- | --- |
 | `listen.py` | Records a short phrase from the microphone and converts it to text using Google's free speech recognition API. |
-| `speak.py` | Speaks text out loud using offline text to speech (`pyttsx3`). |
+| `speak.py` | Speaks text out loud with a natural voice, using Piper (offline) or gTTS (online). |
 | `main.py` | Entry point. Waits for the wake word and runs the matching command. |
 
 ## How it works
@@ -26,13 +26,34 @@ A small voice assistant that listens through the microphone, opens websites on v
 
 To add a new website, add one line to `COMMANDS` in `main.py`.
 
+## Voice
+
+The voice is set with `VOICE_ENGINE` and `VOICE` at the top of `main.py`.
+
+| Engine | Works offline | `VOICE` examples |
+| --- | --- | --- |
+| `piper` (default) | Yes | `en_US-amy-medium` (female), `en_GB-jenny_dioco-medium` (female), `en_US-lessac-medium` |
+| `gtts` | No, needs internet | `en-us`, `en-uk`, `en-in`, `en-au`, `hi` |
+
+Piper voice models (~60 MB each) are downloaded into `voices/` the first time they are used. All voices are listed at [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices).
+
+`speak.py` can also be used directly:
+
+```python
+import speak
+
+speak.Speak("Hello")                                  # Piper, default voice
+speak.Speak("Hello", voice="en_GB-jenny_dioco-medium")
+speak.Speak("Hello", engine="gtts", voice="en-in")
+```
+
 ## Setup
 
-PyAudio needs the PortAudio library, and `pyttsx3` needs eSpeak on Linux. Install them on the system first.
+PyAudio needs the PortAudio library. Install it on the system first.
 
 ```bash
 # Ubuntu / Debian
-sudo apt install portaudio19-dev python3-dev espeak-ng
+sudo apt install portaudio19-dev python3-dev
 
 # macOS
 brew install portaudio
@@ -56,6 +77,7 @@ python3 main.py
 ## Notes
 
 - An internet connection is required, because speech is converted to text by Google's web API.
+- Replies are played with `pw-play` / `paplay` on Linux (falls back to `mpg123`, `ffplay`, `vlc` or `aplay`) and `afplay` on macOS.
 - Each listen waits up to 5 seconds for you to start speaking and records up to 4 seconds of speech.
 - The microphone is opened only while listening, so Jarvis does not hear its own voice replies.
 - On Linux, the audio driver warnings (ALSA / JACK) printed while opening the microphone are hidden.
