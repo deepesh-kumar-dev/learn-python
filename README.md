@@ -17,6 +17,7 @@ My Python practice programs, from the basics to a few advanced topics.
 | `09_oops` | Classes, inheritance, interfaces, MRO, error handling |
 | `10_advanced` | Multithreading and multiprocessing |
 | `games` | Small console games |
+| `Projects` | Mini projects (`jarvis` - voice assistant) |
 
 ## How to run
 
