@@ -16,7 +16,7 @@ def StartJarvis():
                         if 'stop jarvis' in heared_text.lower():
                             return
                         if 'open google' in heared_text.lower():
-                            webbrowser.open("https://www.youtube.com/")
+                            webbrowser.open("https://www.google.com/")
                         elif 'open youtube' in heared_text.lower():
                             webbrowser.open("https://www.youtube.com/")
                         elif 'open linkedin' in heared_text.lower():
