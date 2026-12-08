@@ -17,12 +17,8 @@ def Listening():
 
     Returns:
         str: The recognized text.
-        None: If the speech could not be understood or the
-            recognition service could not be reached.
-
-    Raises:
-        speech_recognition.WaitTimeoutError: If no speech starts
-            within the timeout.
+        None: If nobody spoke, the speech could not be understood or
+            the recognition service could not be reached.
     """
     recognizer = sr.Recognizer()
     with sr.Microphone() as source:
@@ -30,7 +26,11 @@ def Listening():
         # recognizer.adjust_for_ambient_noise(source, duration=5)
         
         # print("Listening...")
-        audio = recognizer.listen(source, timeout=4, phrase_time_limit=3)
+        try:
+            audio = recognizer.listen(source, timeout=4, phrase_time_limit=3)
+        except sr.WaitTimeoutError:
+            # Nobody spoke within the timeout, try again on the next call.
+            return None
 
     try:
         # Transcribe using Google's free web API
