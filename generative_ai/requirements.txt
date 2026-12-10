@@ -5,3 +5,4 @@ langchain-openai
 langchain-google-genai
 langchain-anthropic
 pydantic
+langchain-ollama
