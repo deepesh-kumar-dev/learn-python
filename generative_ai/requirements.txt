@@ -1,0 +1,7 @@
+python-dotenv
+tiktoken
+langchain
+langchain-openai
+langchain-google-genai
+langchain-anthropic
+pydantic
