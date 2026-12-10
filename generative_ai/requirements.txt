@@ -6,3 +6,4 @@ langchain-google-genai
 langchain-anthropic
 pydantic
 langchain-ollama
+langchain-groq
