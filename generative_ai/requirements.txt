@@ -7,3 +7,4 @@ langchain-anthropic
 pydantic
 langchain-ollama
 langchain-groq
+langchain-community
