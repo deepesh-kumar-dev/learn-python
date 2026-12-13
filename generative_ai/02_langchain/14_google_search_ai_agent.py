@@ -1,19 +1,37 @@
 from dotenv import load_dotenv
 load_dotenv()
 
+import os
+import requests
+from langchain_core.tools import tool
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.output_parsers import StrOutputParser
-from langchain_community.utilities import GoogleSerperAPIWrapper
 from langchain.agents import create_agent
 
 llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 output_parser = StrOutputParser()
-search = GoogleSerperAPIWrapper()
+
+
+@tool
+def google_search(query: str) -> str:
+    """Search Google for the latest information on a topic."""
+    response = requests.post(
+        "https://google.serper.dev/search",
+        headers={"X-API-KEY": os.environ["SERPER_API_KEY"]},
+        json={"q": query},
+        timeout=10,
+    )
+    response.raise_for_status()
+    results = response.json().get("organic", [])
+    return "\n\n".join(
+        f"{r['title']}\n{r.get('snippet', '')}\n{r['link']}" for r in results
+    ) or "No results found."
+
 
 agent = create_agent(
     model = llm,
-    tools = [search.run]
+    tools = [google_search]
 )
 
 prompt_template = ChatPromptTemplate([
