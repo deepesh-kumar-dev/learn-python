@@ -8,3 +8,6 @@ pydantic
 langchain-ollama
 langchain-groq
 langchain-community
+langchain-huggingface
+sentence-transformers
+langchain-chroma
