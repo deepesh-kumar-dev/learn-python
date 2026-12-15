@@ -1,0 +1,11 @@
+Kalpvriksh Technologies - Company Overview
+
+Kalpvriksh Technologies is a software company founded in 2019 by Meera Joshi and Arjun Rao. The head office is in Pune, and there is a second office in Bengaluru that opened in 2023. The company has about 240 employees.
+
+The company builds two products. "LedgerLite" is an accounting app for small shops, used by more than 18,000 businesses. "ShiftMate" is a staff scheduling tool for restaurants and hospitals, launched in March 2025.
+
+Meera Joshi is the CEO. Arjun Rao is the CTO and leads the engineering team. The HR team is led by Farhan Qureshi, and the IT support team is led by Nisha Pillai.
+
+Office hours are 10:00 AM to 7:00 PM, Monday to Friday. The core hours, when everyone must be available for meetings, are 11:00 AM to 4:00 PM.
+
+The company values are: customers first, write things down, and leave the code better than you found it.
