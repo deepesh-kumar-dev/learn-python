@@ -15,7 +15,7 @@ embeddings = HuggingFaceEmbeddings(
 vector_store = Chroma(
     collection_name="example_collection",
     embedding_function=embeddings,
-    persist_directory="./my_chromadb",  # Where to save data locally, remove if not necessary
+    persist_directory="./my_chromadb/16_using_vector_embedding/",  # Where to save data locally, remove if not necessary
 )
 
 # Example data
