@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 
 def GetProducts():
     products = []
@@ -13,7 +13,7 @@ def GetProducts():
         )
     return products
 
-def GetProduct(product_id):
+def GetProduct(product_id: int):
     products = GetProducts()
     return products[product_id] if len(products) > product_id else None
 
@@ -31,3 +31,12 @@ def products():
 def product(product_id:int):
     product = GetProduct(product_id)
     return product if product else "Requested product not found."
+
+@app.get("/product")
+def product(request: Request):
+    query_params = dict(request.query_params)
+    try:
+        product = GetProduct(int(query_params["id"]))
+        return product if product else "Requested product not found."
+    except:
+        return "Prease provide query param 'id' with integer value in the request."
